@@ -27,7 +27,7 @@ FastDiode 是一个为 ESP32 系列芯片设计的 LED 控制库，提供简单�
 
    ```ini
    lib_deps =
-       https://github.com/chiyoooo/FastDiode.git
+       https://gitee.com/chiyoooo/FastDiode.git
    ```
 
 2. 手动安装
