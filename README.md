@@ -133,6 +133,22 @@ void init(ELEDChannel channel, uint32_t freq = 5000, uint8_t resolution = 8)
 - `fodeOff(uint32_t time, uint8_t brightness = 255)` - 渐暗效果
 - `breathing(uint32_t time, uint8_t brightness = 255)` - 呼吸灯效果
 
+## 更新说明
+
+### LEDC API 兼容性更新
+
+- 库内部已自动兼容 Arduino ESP32 Core 2.x 和 3.x 的 LEDC API 差异
+- Arduino ESP32 Core 2.x 使用 `ledcSetup(channel, freq, resolution)` 和 `ledcAttachPin(pin, channel)`
+- Arduino ESP32 Core 3.x 使用 `ledcAttachChannel(pin, freq, resolution, channel)`，写入亮度时使用 `ledcWrite(pin, brightness)`
+- 兼容逻辑会在编译期根据当前 Arduino ESP32 Core 版本自动切换，使用者不需要手动修改库源码
+
+### 对现有项目的影响
+
+- `FastDiode` 的对外接口没有变化，`FastDiode(...)`、`init(...)`、`open()`、`close()`、`setBrightness()` 等调用方式都不用改
+- 已有项目如果本来就在调用 `led.init(CHANNEL_0)`，通常只需要更新库后重新编译
+- 没有调用 `init()`、只使用普通 GPIO/`analogWrite` 模式的项目，不受这次改动影响
+- 只有在项目自身直接调用 ESP32 `ledc*` 底层 API 时，才需要你按自己项目的代码再处理 2.x/3.x 差异
+
 ## 注意事项
 
 1. LEDC 模式需调用 init() 初始化
